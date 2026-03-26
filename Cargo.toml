@@ -1,0 +1,20 @@
+[package]
+name = "wslpub"
+version = "0.1.0"
+edition = "2021"
+description = "Expose WSL2 services on your real Windows host IPv4 by managing port proxy and firewall rules."
+
+[[bin]]
+name = "wslpub"
+path = "src/main.rs"
+
+[dependencies]
+# CLI argument parsing with derive macros for clean, declarative command definitions
+clap = { version = "4", features = ["derive"] }
+
+# Ergonomic error handling — lets us use `?` everywhere without defining custom error types
+anyhow = "1"
+
+# Serialization for config persistence (used in models.rs and config.rs)
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
